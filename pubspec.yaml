@@ -1,0 +1,28 @@
+name: gt_permission
+description: A comprehensive Flutter permission handler utility with singleton pattern, platform-specific version handling, error management, and user-friendly result objects for all iOS and Android permissions.
+version: 1.0.0
+homepage: https://github.com/user/gt_permission
+repository: https://github.com/user/gt_permission
+issue_tracker: https://github.com/user/gt_permission/issues
+
+topics:
+  - permissions
+  - permission-handler
+  - android
+  - ios
+  - utilities
+
+environment:
+  sdk: ^3.9.2
+  flutter: ">=3.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  permission_handler: ^11.3.1
+  device_info_plus: ^11.3.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
