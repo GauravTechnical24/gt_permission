@@ -1,6 +1,6 @@
 name: gt_permission
 description: A comprehensive Flutter permission handler utility with version-aware Android/iOS support, error management, and platform-adaptive permission dialogs.
-version: 1.1.0
+version: 1.2.0
 homepage: https://github.com/GauravTechnical24/gt_permission
 repository: https://github.com/GauravTechnical24/gt_permission
 issue_tracker: https://github.com/GauravTechnical24/gt_permission/issues

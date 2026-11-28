@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [1.1.0] - 2026-11-28
+## [1.2.0] - 2026-11-28
 
 ### Added
 - Support for 8 additional modern Android & iOS permissions:

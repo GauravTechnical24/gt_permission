@@ -142,7 +142,7 @@ class _PermissionExampleScreenState extends State<PermissionExampleScreen> {
                     size: 14, color: theme.colorScheme.primary),
                 const SizedBox(width: 4),
                 Text(
-                  'v1.1.0',
+                  'v1.2.0',
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.bold,
