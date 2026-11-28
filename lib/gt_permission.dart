@@ -15,6 +15,6 @@ export 'permission_handler/advance_permission_utils.dart'
 // Permission Dialog Utilities
 export 'permission_handler/permission_dialog.dart' show PermissionDialogUtils;
 
-// Re-export Permission enum for convenience
+// Re-export Permission enum and status helpers for convenience
 export 'package:permission_handler/permission_handler.dart'
-    show Permission, PermissionStatus;
+    show Permission, PermissionStatus, PermissionStatusGetters;

@@ -495,8 +495,7 @@ class PermissionHandlerUtil {
             status: PermissionStatus.denied,
             isGranted: false,
             isDenied: true,
-            isPermanentlyDenied:
-                scanStatus.isPermanentlyDenied ||
+            isPermanentlyDenied: scanStatus.isPermanentlyDenied ||
                 connectStatus.isPermanentlyDenied,
             message: 'Bluetooth permissions denied',
           );
@@ -684,7 +683,7 @@ class PermissionHandlerUtil {
   ///
   /// Required for Do Not Disturb access
   Future<PermissionRequestResult>
-  requestAccessNotificationPolicyPermission() async {
+      requestAccessNotificationPolicyPermission() async {
     if (Platform.isAndroid) {
       return await _handlePermissionRequest(
         Permission.accessNotificationPolicy,
@@ -704,7 +703,7 @@ class PermissionHandlerUtil {
   ///
   /// Prevents app from being killed by battery optimization
   Future<PermissionRequestResult>
-  requestIgnoreBatteryOptimizationsPermission() async {
+      requestIgnoreBatteryOptimizationsPermission() async {
     if (Platform.isAndroid) {
       return await _handlePermissionRequest(
         Permission.ignoreBatteryOptimizations,
@@ -782,7 +781,7 @@ class PermissionHandlerUtil {
   /// **Special permission** - Requires Google Play approval
   /// Grants broad file system access
   Future<PermissionRequestResult>
-  requestManageExternalStoragePermission() async {
+      requestManageExternalStoragePermission() async {
     if (Platform.isAndroid) {
       return await _handlePermissionRequest(
         Permission.manageExternalStorage,
@@ -795,6 +794,132 @@ class PermissionHandlerUtil {
       isDenied: false,
       isPermanentlyDenied: false,
       message: 'Manage External Storage is Android only',
+    );
+  }
+
+  /// Request add-only photo library permission (iOS 14+)
+  ///
+  /// Allows saving photos to the library without reading existing photos.
+  Future<PermissionRequestResult> requestPhotosAddOnlyPermission() async {
+    if (Platform.isIOS) {
+      return await _handlePermissionRequest(
+        Permission.photosAddOnly,
+        'Photos (Add Only)',
+      );
+    }
+    return await requestPhotosPermission();
+  }
+
+  /// Request full calendar access permission (iOS 17+ / Android)
+  ///
+  /// Required on iOS 17+ for reading and writing calendar events.
+  Future<PermissionRequestResult> requestCalendarFullAccessPermission() async {
+    return await _handlePermissionRequest(
+      Permission.calendarFullAccess,
+      'Calendar Full Access',
+    );
+  }
+
+  /// Request write-only calendar access permission (iOS 17+ / Android)
+  ///
+  /// Allows creating calendar events without reading existing events.
+  Future<PermissionRequestResult> requestCalendarWriteOnlyPermission() async {
+    return await _handlePermissionRequest(
+      Permission.calendarWriteOnly,
+      'Calendar Write Only',
+    );
+  }
+
+  /// Request schedule exact alarm permission (Android 12+ / API 31+)
+  ///
+  /// Required for scheduling exact alarms and time-critical reminders.
+  Future<PermissionRequestResult> requestScheduleExactAlarmPermission() async {
+    if (Platform.isAndroid) {
+      final sdkInt = await _getAndroidSdkInt();
+      if (sdkInt >= 31) {
+        return await _handlePermissionRequest(
+          Permission.scheduleExactAlarm,
+          'Schedule Exact Alarm',
+        );
+      }
+    }
+    return PermissionRequestResult(
+      status: PermissionStatus.granted,
+      isGranted: true,
+      isDenied: false,
+      isPermanentlyDenied: false,
+      message: 'Exact alarm scheduling is granted on this platform/version',
+    );
+  }
+
+  /// Request always-on body sensors permission (Android 13+ / API 33+)
+  ///
+  /// Required to read body sensor data in the background.
+  Future<PermissionRequestResult> requestSensorsAlwaysPermission() async {
+    if (Platform.isAndroid) {
+      final sdkInt = await _getAndroidSdkInt();
+      if (sdkInt >= 33) {
+        return await _handlePermissionRequest(
+          Permission.sensorsAlways,
+          'Sensors Always',
+        );
+      }
+      return await requestSensorsPermission();
+    }
+    return await requestSensorsPermission();
+  }
+
+  /// Request Siri / Assistant permission (iOS)
+  Future<PermissionRequestResult> requestAssistantPermission() async {
+    if (Platform.isIOS) {
+      return await _handlePermissionRequest(
+        Permission.assistant,
+        'Assistant',
+      );
+    }
+    return PermissionRequestResult(
+      status: PermissionStatus.granted,
+      isGranted: true,
+      isDenied: false,
+      isPermanentlyDenied: false,
+      message: 'Assistant permission is iOS only',
+    );
+  }
+
+  /// Check or request background app refresh permission (iOS)
+  Future<PermissionRequestResult> requestBackgroundRefreshPermission() async {
+    if (Platform.isIOS) {
+      return await _handlePermissionRequest(
+        Permission.backgroundRefresh,
+        'Background Refresh',
+      );
+    }
+    return PermissionRequestResult(
+      status: PermissionStatus.granted,
+      isGranted: true,
+      isDenied: false,
+      isPermanentlyDenied: false,
+      message: 'Background Refresh is iOS only',
+    );
+  }
+
+  /// Request local network access permission (iOS 14+)
+  ///
+  /// Required on iOS to discover and communicate with devices on the local network.
+  Future<PermissionRequestResult> requestAccessLocalNetworkPermission() async {
+    if (Platform.isIOS) {
+      return await _handlePermissionRequest(
+        Permission.accessLocalNetwork,
+        'Local Network',
+      );
+    }
+    return PermissionRequestResult(
+      status: PermissionStatus.granted,
+      isGranted: true,
+      isDenied: false,
+      isPermanentlyDenied: false,
+      message:
+          'Local Network permission is handled automatically on this platform',
     );
   }
 
@@ -998,6 +1123,20 @@ class PermissionHandlerUtil {
           'Audio library access is needed to play and manage audio files.',
       Permission.bluetooth:
           'Bluetooth access is needed to connect with nearby devices.',
+      Permission.photosAddOnly:
+          'Photo library add-only access is needed to save photos without reading your library.',
+      Permission.calendarWriteOnly:
+          'Write-only calendar access is needed to add new events to your calendar.',
+      Permission.scheduleExactAlarm:
+          'Exact alarm permission is needed to trigger time-sensitive reminders accurately.',
+      Permission.sensorsAlways:
+          'Background body sensors permission is needed to monitor sensor data continuously.',
+      Permission.assistant:
+          'Assistant permission is needed to integrate with Siri and voice shortcuts.',
+      Permission.backgroundRefresh:
+          'Background refresh permission is needed to keep content updated in the background.',
+      Permission.accessLocalNetwork:
+          'Local network access is needed to discover and connect to devices on your Wi-Fi network.',
     };
 
     return explanations[permission] ??

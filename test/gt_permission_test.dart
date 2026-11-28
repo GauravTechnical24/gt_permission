@@ -32,4 +32,47 @@ void main() {
       expect(PermissionStatus.permanentlyDenied, isNotNull);
     });
   });
+
+  group('Modern permissions & explanations', () {
+    test('new permissions have dedicated explanations', () {
+      final util = PermissionHandlerUtil.instance;
+      const newPermissions = [
+        Permission.photosAddOnly,
+        Permission.calendarFullAccess,
+        Permission.calendarWriteOnly,
+        Permission.scheduleExactAlarm,
+        Permission.sensorsAlways,
+        Permission.assistant,
+        Permission.backgroundRefresh,
+        Permission.accessLocalNetwork,
+      ];
+
+      for (final permission in newPermissions) {
+        final explanation = util.getPermissionExplanation(permission);
+        expect(explanation, isNotEmpty);
+        expect(
+          explanation,
+          isNot(
+              'This permission is required for the app to function properly.'),
+        );
+      }
+    });
+
+    test('PermissionRequestResult helpers and toJson work correctly', () {
+      final result = PermissionRequestResult(
+        status: PermissionStatus.permanentlyDenied,
+        isGranted: false,
+        isDenied: true,
+        isPermanentlyDenied: true,
+        message: 'Denied permanently',
+      );
+
+      expect(result.shouldOpenSettings, isTrue);
+      expect(result.canRequestAgain, isFalse);
+      final json = result.toJson();
+      expect(json['isGranted'], isFalse);
+      expect(json['isPermanentlyDenied'], isTrue);
+      expect(json['message'], 'Denied permanently');
+    });
+  });
 }

@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
@@ -24,6 +26,47 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>We need full calendar access to read and manage events.</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>We need calendar access to demonstrate calendar permission handling.</string>
+	<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
+	<string>We need write-only calendar access to add events.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>We need camera access to demonstrate camera permission handling.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>We need local network access to discover nearby devices.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>We need location access to demonstrate location permission handling.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>We need microphone access to demonstrate audio permission handling.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>We need photo library add-only access to save media.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>We need photo library access to demonstrate media permission handling.</string>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+		<key>UISceneConfigurations</key>
+		<dict>
+			<key>UIWindowSceneSessionRoleApplication</key>
+			<array>
+				<dict>
+					<key>UISceneClassName</key>
+					<string>UIWindowScene</string>
+					<key>UISceneConfigurationName</key>
+					<string>flutter</string>
+					<key>UISceneDelegateClassName</key>
+					<string>FlutterSceneDelegate</string>
+					<key>UISceneStoryboardFile</key>
+					<string>Main</string>
+				</dict>
+			</array>
+		</dict>
+	</dict>
+	<key>UIApplicationSupportsIndirectInputEvents</key>
+	<true/>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>
@@ -41,9 +84,5 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
-	<key>CADisableMinimumFrameDurationOnPhone</key>
-	<true/>
-	<key>UIApplicationSupportsIndirectInputEvents</key>
-	<true/>
 </dict>
 </plist>
